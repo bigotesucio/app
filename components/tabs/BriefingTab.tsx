@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import AIHelperModal from '../AIHelperModal';
+import PdfTextExtractor from '../PdfTextExtractor';
 
 // Simplified Icon Components for the form
 const LightbulbIcon = () => <svg className="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>;
@@ -157,7 +158,7 @@ const BriefingTab: React.FC = () => {
                         </FormRow>
                     </Section>
 
-                     <Section title="Materiales que ya tienes" icon={<FolderIcon />} description="Facilítanos cualquier material gráfico que nos ayude a empezar.">
+                    <Section title="Materiales que ya tienes" icon={<FolderIcon />} description="Facilítanos cualquier material gráfico que nos ayude a empezar.">
                         <FormRow label="¿Qué materiales gráficos podemos usar?" htmlFor="materials">
                              <CheckboxGroup
                                 name="materials"
@@ -168,6 +169,10 @@ const BriefingTab: React.FC = () => {
                          <FormRow label="Enlaces a tu música, redes sociales o portfolio" htmlFor="artistLinks" note="Para que podamos sumergirnos en tu universo.">
                             <input type="text" id="artistLinks" value={formData.artistLinks} onChange={handleInputChange} placeholder="Tu Instagram, Spotify, página web, etc." className="w-full p-3 bg-gray-100 text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-black" />
                         </FormRow>
+                    </Section>
+
+                    <Section title="Extraer texto de un PDF" icon={<FolderIcon />} description="Si tienes un documento con información clave, puedes extraer el texto aquí para reutilizarlo en tu briefing.">
+                        <PdfTextExtractor />
                     </Section>
 
                     <div className="mt-10 pt-6 border-t border-gray-300 text-center">
